@@ -1,0 +1,76 @@
+import React from "react";
+import { NavLink } from "react-router-dom";
+import { cn } from "@/lib/utils";
+import { 
+  Grid, 
+  BarChart2, 
+  AlertTriangle, 
+  LifeBuoy, 
+  Wrench, 
+  Package, 
+  Truck, 
+  Calendar, 
+  BrainCircuit, 
+  Bell, 
+  FileText, 
+  Settings 
+} from "lucide-react";
+
+const navItems = [
+  { name: "Overview", path: "/", icon: Grid },
+  { name: "Production", path: "/production", icon: BarChart2 },
+  { name: "Downtime & Losses", path: "/downtime-losses", icon: AlertTriangle },
+  { name: "Quality", path: "/quality", icon: LifeBuoy },
+  { name: "Assembly Recon", path: "/assembly-recon", icon: Wrench },
+  { name: "Inventory", path: "/inventory", icon: Package },
+  { name: "Logistics", path: "/logistics", icon: Truck },
+  { name: "Scheduler", path: "/scheduler", icon: Calendar },
+  { name: "AI Hub", path: "/ai-hub", icon: BrainCircuit },
+  { name: "Alerts & Briefs", path: "/alerts-briefs", icon: Bell },
+  { name: "Reports", path: "/reports", icon: FileText },
+  { name: "Admin & Setup", path: "/admin-setup", icon: Settings },
+];
+
+const Sidebar = () => {
+  return (
+    <aside className="w-64 bg-sidebar text-sidebar-foreground p-4 flex flex-col h-full border-r border-sidebar-border">
+      <div className="mb-8 px-2">
+        <div>
+          <div className="flex items-center">
+            <div className="relative inline-block pb-1">
+              <span className="text-xl font-bold text-gray-800">logic</span>
+              <span className="absolute left-0 bottom-0 w-full h-[2px] bg-orange-500" />
+            </div>
+            <div className="w-2 h-2 bg-orange-500 rounded-full mx-2"></div>
+            <span className="text-xl font-bold text-orange-500">leap</span>
+          </div>
+          <p className="text-xs text-gray-500 mt-1">Smart Manufacturing</p>
+        </div>
+      </div>
+      <nav className="flex-grow">
+        <ul>
+          {navItems.map((item) => (
+            <li key={item.name} className="mb-1">
+              <NavLink
+                to={item.path}
+                className={({ isActive }) =>
+                  cn(
+                    "flex items-center gap-3 p-2 rounded-md transition-colors text-sm font-medium",
+                    isActive
+                      ? "bg-white text-primary shadow-sm"
+                      : "text-gray-600 hover:bg-gray-200/50 hover:text-primary"
+                  )
+                }
+              >
+                <item.icon className="h-5 w-5" />
+                {item.name}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  );
+};
+
+export default Sidebar;
